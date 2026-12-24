@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDITAR: título y descripción (aparecen en Google y al compartir el enlace) -->
+  <title>Portfolio | Ricardo Medina Analista de Datos</title>
+  <meta name="description"
+    content="Portfolio de Tu Nombre, desarrollador web de Lima, Perú. Proyectos, estudios y contacto.">
+  <meta property="og:title" content="Tu Nombre | Desarrollador Web">
+  <meta property="og:description" content="Portfolio con mis proyectos y datos de contacto.">
+  <!-- Emoji como ícono de pestaña. Puedes cambiarlo -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ===== Colores y tipografía: cambia aquí para personalizar todo ===== */
+    :root {
+      --fondo: #eef1f6;
+      --texto: #14213d;
+      --suave: #55607a;
+      --linea: #cfd6e4;
+      --acento: #2b50e6;
+      --acento-texto: #ffffff;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --cuerpo: "Figtree", "Segoe UI", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fondo: #0f1424;
+        --texto: #e8ecf8;
+        --suave: #9aa5c0;
+        --linea: #283050;
+        --acento: #7e9bff;
+        --acento-texto: #0f1424;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: var(--cuerpo);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 3px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .pagina {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* ----- Barra superior ----- */
+    .barra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.5rem 0;
+      font-weight: 500;
+    }
+
+    .barra nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .barra a {
+      text-decoration: none;
+      color: var(--suave);
+    }
+
+    .barra a:hover {
+      color: var(--texto);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ----- Hero: el nombre es lo más grande de la página ----- */
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3rem, 12vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero .rol {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      max-width: 52ch;
+      color: var(--suave);
+      margin: 0 0 2rem;
+    }
+
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--acento);
+    }
+
+    .boton.principal {
+      background: var(--acento);
+      color: var(--acento-texto);
+    }
+
+    .boton.principal:hover {
+      filter: brightness(1.1);
+    }
+
+    .boton.secundario {
+      color: var(--texto);
+      border-color: var(--linea);
+    }
+
+    .boton.secundario:hover {
+      border-color: var(--acento);
+    }
+
+    /* ----- Secciones ----- */
+    section {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--linea);
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.5rem;
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 1.3rem;
+      margin: 0 0 0.35rem;
+    }
+
+    /* ----- Proyectos: lista con filas, no tarjetas ----- */
+    .proyecto {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .proyecto:first-of-type {
+      padding-top: 0;
+    }
+
+    .proyecto:last-of-type {
+      border-bottom: 0;
+    }
+
+    .proyecto .miniatura {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--linea);
+    }
+
+    .proyecto p {
+      margin: 0 0 0.6rem;
+      color: var(--suave);
+    }
+
+    .tecnologias {
+      font-size: 0.95rem;
+      color: var(--texto);
+      font-weight: 500;
+    }
+
+    .enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 0.4rem;
+    }
+
+    .enlaces a {
+      font-weight: 600;
+      color: var(--acento);
+      text-underline-offset: 4px;
+    }
+
+    /* ----- Educación y habilidades ----- */
+    .estudio {
+      margin-bottom: 1.25rem;
+    }
+
+    .estudio p {
+      margin: 0;
+      color: var(--suave);
+    }
+
+    .habilidades dt {
+      font-weight: 600;
+      margin-top: 1.25rem;
+    }
+
+    .habilidades dt:first-child {
+      margin-top: 0;
+    }
+
+    .habilidades dd {
+      margin: 0.25rem 0 0;
+      color: var(--suave);
+    }
+
+    /* ----- Sobre mí ----- */
+    .sobre {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .sobre p {
+      margin: 0 0 1rem;
+      max-width: 60ch;
+    }
+
+    .sobre img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--linea);
+    }
+
+    /* ----- Contacto ----- */
+    .contacto p {
+      color: var(--suave);
+      max-width: 50ch;
+      margin: 0 0 1.5rem;
+    }
+
+    footer {
+      padding-top: 2rem;
+      border-top: 1px solid var(--linea);
+      color: var(--suave);
+      font-size: 0.95rem;
+    }
+
+    /* ----- Móvil ----- */
+    @media (max-width: 640px) {
+      .proyecto {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .sobre {
+        grid-template-columns: 1fr;
+      }
+
+      .sobre img {
+        max-width: 220px;
+        order: -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pagina">
+
+    <!-- ===== BARRA SUPERIOR ===== -->
+    <header class="barra">
+      <!-- EDITAR: tu nombre corto -->
+      <strong>Ricardo</strong>
+      <nav aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#estudios">Estudios</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <nav aria-label="Redes">
+        <!-- EDITAR: tus enlaces de LinkedIn y GitHub -->
+        <a href="https://www.linkedin.com/in/ricardo-meve-800700458/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/RichiMV25" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ===== HERO ===== -->
+      <div class="hero">
+        <!-- EDITAR: tu nombre completo -->
+        <h1>Ricardo Medina</h1>
+        <!-- EDITAR: tu rol y ciudad -->
+        <p class="rol">Analista de Datos / Power BI · Ica, Perú</p>
+        <!-- EDITAR: presentación corta (1 o 2 líneas) -->
+        <p>Me encargo de analizar los datos y darte la mejor tomade decisiones. SQL, Excel y Power BI.</p>
+        <div class="botones">
+          <!-- EDITAR: tu número con código de país, sin + ni espacios (51 = Perú) -->
+          <a class="boton principal" href="https://walink.co/hs2nf0" target="_blank" rel="noopener"> Contactame </a>
+          <!-- EDITAR: nombre de tu CV en PDF (guárdalo junto a este archivo) -->
+          <a class="boton secundario" href="/RICARDO MEDINA CV 2026.pdf" target="_blank" rel="noopener">Ver CV</a>
+        </div>
+      </div>
+
+      <!-- ===== PROYECTOS ===== -->
+      <section id="proyectos">
+        <h2>Proyectos destacados</h2>
+
+        <!-- EDITAR: copia y pega este bloque <article> por cada proyecto -->
+        <article class="proyecto">
+          <!-- EDITAR: imagen del proyecto (guárdala junto a este archivo). Si no tienes, borra la línea <img> -->
+          <img class="miniatura" src="/image_yallo.png" alt="Captura del proyecto Nombre del proyecto 1" loading="lazy"
+            onerror="this.style.visibility='hidden'">
+          <div>
+            <h3>Yaloo App</h3>
+            <p>Una aplicación para aprender contabilidad de manera eficaz.</p>
+            <span class="tecnologias">React, TypeScript, Node.js</span>
+            <div class="enlaces">
+              <a href="https://yalooapp.netlify.app/" target="_blank" rel="noopener">Ver sitio</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <img class="miniatura" src="/images (1).jfif" alt="Captura del proyecto Nombre del proyecto 2" loading="lazy"
+            onerror="this.style.visibility='hidden'">
+          <div>
+            <h3>Excel + Power Bi "Grupo Inmobiliario & Constructora Sol del Sur</h3>
+            <p>Unión de un excel con macros en la nube, para la obtención de datos de ventas y manejo de contratos.</p>
+            <span class="tecnologias">Excel, Power Bi</span>
+            <div class="enlaces">
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMDRjMTEyYmYtMTMzMS00NGUzLTk1ZGMtZWNkZWI5YjQ2M2ZkIiwidCI6IjEzODQxZDVmLTk2OGQtNDYyNC1hN2RhLWQ2OGE2MDA2YTg0YSIsImMiOjR9"
+                target="_blank" rel="noopener">Dashboard Power Bi</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== ESTUDIOS ===== -->
+        <section id="estudios">
+          <h2>Estudios</h2>
+          <!-- EDITAR: copia y pega un bloque .estudio por cada formación -->
+          <div class="estudio">
+            <h3>Ingeniería de Sistemas</h3>
+            <p>Universidad Privada San Juan Bautista · 2020 - 2025</p>
+          </div>
+          <div class="estudio">
+            <h3>Inglés</h3>
+            <p>ICPNA · Nivel Avanzado</p>
+          </div>
+          <div class="estudio">
+            <h3>Office</h3>
+            <p>Escuelas Técnicas del Perú · Nivel Intermedio</p>
+          </div>
+        </section>
+
+        <!-- ===== HABILIDADES ===== -->
+        <section id="habilidades">
+          <h2>Habilidades</h2>
+          <dl class="habilidades">
+            <!-- EDITAR: agrega o quita categorías y tecnologías -->
+            <dt>Lenguajes</dt>
+            <dd>Python, SQL, HTML, CSS</dd>
+            <dt>Frameworks y librerías</dt>
+            <dd>React, Django</dd>
+            <dt>Datos y herramientas</dt>
+            <dd>Power BI, MySQL, PostgreSQL, Git, GitHub</dd>
+          </dl>
+        </section>
+
+        <!-- ===== SOBRE MÍ ===== -->
+        <section id="sobre-mi">
+          <h2>Sobre mí</h2>
+          <div class="sobre">
+            <div>
+              <!-- EDITAR: tu historia en 2 o 3 párrafos cortos -->
+              <p>Me llamo <strong>Ricardo</strong> y tengo <strong>25 años</strong>. Soy analista de datos y me
+                especializo
+                en
+                toma de decisiones.</p>
+              <p>Estudie Ingeniería de Sistemas. Me gusta convertir ideas en productos y decisiones que la gente
+                necesite
+                todos los días.</p>
+              <p>Fuera del código y las presentaciones, me gusta jugar a los TCG, videojuegos, futbol, entre otros.</p>
+            </div>
+            <!-- EDITAR: tu foto (guárdala junto a este archivo) -->
+            <img src="/PicsArt_08-10-03.14.24.jpg" alt="Foto de Tu Nombre" loading="lazy"
+              onerror="this.style.visibility='hidden'">
+          </div>
+        </section>
+
+        <!-- ===== CONTACTO ===== -->
+        <section id="contacto" class="contacto">
+          <h2>Contacto</h2>
+          <p>¿Tienes una pregunta o un proyecto en mente? Escríbeme y te respondo lo antes posible.</p>
+          <div class="botones">
+            <a class="boton principal" href="https://wa.me/51999999999" target="_blank" rel="noopener">Escríbeme por
+              WhatsApp</a>
+            <!-- EDITAR: tu correo -->
+            <a class="boton secundario" href="mailto:tucorreo@ejemplo.com">mevefut6@gmail.com</a>
+          </div>
+        </section>
+    </main>
+
+    <footer>
+      <!-- EDITAR: tu nombre. El año se actualiza solo -->
+      © <span id="anio">2026</span> Richi. Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
